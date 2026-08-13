@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>YouTube Shorts Downloader</title>
+    <style>
+      :root{--bg:#0f1720;--card:#0b1220;--accent:#ff4d4f;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+      html,body{height:100%}
+      body{font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#071024 0%,#071a2b 100%);color:#e6eef8;display:flex;align-items:center;justify-content:center;padding:24px}
+      .container{width:100%;max-width:880px}
+      .card{background:var(--card);border-radius:12px;padding:24px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+      h1{margin:0 0 12px;font-size:1.5rem}
+      .controls{display:flex;gap:12px;flex-wrap:wrap}
+      input[type=text]{flex:1;min-width:220px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);color:inherit}
+      .left{display:flex;gap:12px;align-items:center}
+      button{background:var(--accent);border:none;color:#071026;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+      button:disabled{opacity:.6;cursor:default}
+      label{color:var(--muted);font-size:0.95rem}
+      .status{margin-top:16px;font-size:0.95rem;color:var(--muted)}
+      .progress{height:10px;background:rgba(255,255,255,0.06);border-radius:999px;margin-top:12px;overflow:hidden}
+      .progress > i{display:block;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.18),var(--accent));width:0%}
+      .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:0.9rem}
+      .recent{margin-top:18px}
+      .recent li{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.02);margin-bottom:8px}
+      footer{margin-top:18px;color:var(--muted);font-size:0.85rem}
+      @media (max-width:600px){.controls{flex-direction:column}.left{width:100%}button{width:100%}}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>YouTube Shorts Downloader</h1>
+        <div class="controls">
+          <div class="left">
+            <input id="url" type="text" placeholder="https://youtube.com/shorts/..." />
+            <label style="display:flex;align-items:center"><input id="audio" type="checkbox" style="margin-right:8px"/>Audio (mp3)</label>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center">
+            <button id="download">Download</button>
+          </div>
+        </div>
+
+        <div class="status" id="status">Paste a Shorts URL and click Download.</div>
+        <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+        <div class="meta"><span id="meta-left"></span><span id="meta-right"></span></div>
+
+        <div class="recent">
+          <h3 style="margin:14px 0 8px 0;font-size:1rem;color:#d7e7ff">Recent downloads</h3>
+          <ul id="recent-list"></ul>
+        </div>
+
+        <footer>Running on a server — respect copyright and YouTube terms.</footer>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
